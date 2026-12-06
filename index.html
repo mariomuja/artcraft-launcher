@@ -20,10 +20,33 @@
         .subtitle { font-size: 1.2em; opacity: 0.9; margin-bottom: 10px; }
         .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; font-size: 0.9em; margin: 5px; }
         .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; padding: 20px 0; }
-        .app-card { background: rgba(255, 255, 255, 0.95); border-radius: 20px; padding: 25px; text-decoration: none; color: #333; transition: all 0.3s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.2); position: relative; overflow: hidden; display: block; }
-        .app-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
-        .app-card.available { cursor: pointer; }
-        .app-card.coming-soon { opacity: 0.7; cursor: default; }
+        
+        .app-card { 
+            background: rgba(255, 255, 255, 0.95); 
+            border-radius: 20px; 
+            padding: 25px; 
+            color: #333; 
+            transition: all 0.3s ease; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); 
+            position: relative; 
+            overflow: hidden; 
+            display: block;
+        }
+        
+        a.app-card.available {
+            text-decoration: none;
+            cursor: pointer;
+        }
+        a.app-card.available:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3); 
+        }
+        
+        div.app-card.coming-soon { 
+            opacity: 0.7; 
+            cursor: pointer;
+        }
+        
         .app-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; }
         .app-card.available::before { background: linear-gradient(90deg, #48bb78, #38a169); }
         .app-card.coming-soon::before { background: linear-gradient(90deg, #ed8936, #dd6b20); }
@@ -33,16 +56,53 @@
         .app-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
         .app-button { display: inline-block; padding: 10px 18px; border-radius: 8px; font-size: 0.85em; font-weight: 600; text-decoration: none; transition: all 0.2s; }
         .btn-launch { background: #48bb78; color: white; }
-        .btn-launch:hover { background: #38a169; transform: scale(1.05); }
-        .btn-info { background: #4299e1; color: white; }
-        .btn-info:hover { background: #3182ce; }
-        .btn-disabled { background: #cbd5e0; color: #718096; cursor: not-allowed; }
+        .btn-disabled { background: #cbd5e0; color: #718096; }
         .status-badge { display: inline-block; padding: 4px 10px; border-radius: 10px; font-size: 0.8em; font-weight: 600; margin-bottom: 12px; }
         .status-available { background: #48bb78; color: white; }
         .status-coming { background: #ed8936; color: white; }
         .footer { text-align: center; padding: 40px 20px; margin-top: 40px; opacity: 0.8; }
         .footer a { color: white; text-decoration: underline; }
         .stats { text-align: center; margin-top: 20px; font-size: 0.9em; }
+        
+        .modal { 
+            display: none; 
+            position: fixed; 
+            top: 0; left: 0; 
+            width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.8); 
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.show { display: flex; }
+        .modal-content { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 20px; 
+            max-width: 500px; 
+            margin: 20px;
+            text-align: center;
+            color: #333;
+        }
+        .modal-icon { font-size: 4em; margin-bottom: 20px; }
+        .modal-title { font-size: 1.8em; font-weight: 700; margin-bottom: 15px; }
+        .modal-text { font-size: 1em; line-height: 1.6; margin-bottom: 25px; color: #666; }
+        .modal-button { 
+            background: #667eea; 
+            color: white; 
+            padding: 12px 30px; 
+            border-radius: 10px; 
+            border: none; 
+            font-size: 1em; 
+            font-weight: 600; 
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .modal-button:hover { 
+            background: #5568d3; 
+            transform: scale(1.05); 
+        }
+        
         @media (max-width: 768px) {
             h1 { font-size: 2em; }
             .apps-grid { grid-template-columns: 1fr; }
@@ -62,7 +122,6 @@
         </header>
         
         <div class="apps-grid">
-            <!-- PhotoCraft -->
             <a href="/photocraft/" class="app-card available">
                 <span class="app-icon">🖼️</span>
                 <div class="app-name">PhotoCraft</div>
@@ -73,7 +132,6 @@
                 </div>
             </a>
 
-            <!-- PdfCraft -->
             <a href="/pdfcraft/" class="app-card available">
                 <span class="app-icon">📄</span>
                 <div class="app-name">PdfCraft</div>
@@ -84,8 +142,7 @@
                 </div>
             </a>
 
-            <!-- VectorCraft -->
-            <div class="app-card coming-soon">
+            <div class="app-card coming-soon" onclick="showComingSoon('VectorCraft', 'Vektor-Illustration')">
                 <span class="app-icon">✏️</span>
                 <div class="app-name">VectorCraft</div>
                 <span class="status-badge status-coming">⏳ Coming Soon</span>
@@ -95,8 +152,7 @@
                 </div>
             </div>
 
-            <!-- FilmCraft -->
-            <div class="app-card coming-soon">
+            <div class="app-card coming-soon" onclick="showComingSoon('FilmCraft', 'Video-Editing')">
                 <span class="app-icon">🎬</span>
                 <div class="app-name">FilmCraft</div>
                 <span class="status-badge status-coming">⏳ Coming Soon</span>
@@ -106,8 +162,7 @@
                 </div>
             </div>
 
-            <!-- LightCraft -->
-            <div class="app-card coming-soon">
+            <div class="app-card coming-soon" onclick="showComingSoon('LightCraft', 'Foto-Bibliothek')">
                 <span class="app-icon">📸</span>
                 <div class="app-name">LightCraft</div>
                 <span class="status-badge status-coming">⏳ Coming Soon</span>
@@ -117,8 +172,7 @@
                 </div>
             </div>
 
-            <!-- EffectCraft -->
-            <div class="app-card coming-soon">
+            <div class="app-card coming-soon" onclick="showComingSoon('EffectCraft', 'Motion Graphics')">
                 <span class="app-icon">✨</span>
                 <div class="app-name">EffectCraft</div>
                 <span class="status-badge status-coming">⏳ Coming Soon</span>
@@ -128,8 +182,7 @@
                 </div>
             </div>
 
-            <!-- AniCraft -->
-            <div class="app-card coming-soon">
+            <div class="app-card coming-soon" onclick="showComingSoon('AniCraft', '2D-Animation')">
                 <span class="app-icon">🎞️</span>
                 <div class="app-name">AniCraft</div>
                 <span class="status-badge status-coming">⏳ Coming Soon</span>
@@ -139,8 +192,7 @@
                 </div>
             </div>
 
-            <!-- DesignCraft -->
-            <div class="app-card coming-soon">
+            <div class="app-card coming-soon" onclick="showComingSoon('DesignCraft', 'Page Layout')">
                 <span class="app-icon">📐</span>
                 <div class="app-name">DesignCraft</div>
                 <span class="status-badge status-coming">⏳ Coming Soon</span>
@@ -150,8 +202,7 @@
                 </div>
             </div>
 
-            <!-- FigCraft -->
-            <div class="app-card coming-soon">
+            <div class="app-card coming-soon" onclick="showComingSoon('FigCraft', 'Interface Design')">
                 <span class="app-icon">🎨</span>
                 <div class="app-name">FigCraft</div>
                 <span class="status-badge status-coming">⏳ Coming Soon</span>
@@ -161,8 +212,7 @@
                 </div>
             </div>
 
-            <!-- WordCraft -->
-            <div class="app-card coming-soon">
+            <div class="app-card coming-soon" onclick="showComingSoon('WordCraft', 'Textverarbeitung')">
                 <span class="app-icon">📝</span>
                 <div class="app-name">WordCraft</div>
                 <span class="status-badge status-coming">⏳ Coming Soon</span>
@@ -172,8 +222,7 @@
                 </div>
             </div>
 
-            <!-- SoundCraft -->
-            <div class="app-card coming-soon">
+            <div class="app-card coming-soon" onclick="showComingSoon('SoundCraft', 'Audio Recording')">
                 <span class="app-icon">🎵</span>
                 <div class="app-name">SoundCraft</div>
                 <span class="status-badge status-coming">⏳ Coming Soon</span>
@@ -183,8 +232,7 @@
                 </div>
             </div>
 
-            <!-- DeckCraft -->
-            <div class="app-card coming-soon">
+            <div class="app-card coming-soon" onclick="showComingSoon('DeckCraft', 'Präsentationen')">
                 <span class="app-icon">📊</span>
                 <div class="app-name">DeckCraft</div>
                 <span class="status-badge status-coming">⏳ Coming Soon</span>
@@ -194,8 +242,7 @@
                 </div>
             </div>
 
-            <!-- CADCraft -->
-            <div class="app-card coming-soon">
+            <div class="app-card coming-soon" onclick="showComingSoon('CADCraft', 'CAD Design')">
                 <span class="app-icon">🔧</span>
                 <div class="app-name">CADCraft</div>
                 <span class="status-badge status-coming">⏳ Coming Soon</span>
@@ -205,8 +252,7 @@
                 </div>
             </div>
 
-            <!-- GridCraft -->
-            <div class="app-card coming-soon">
+            <div class="app-card coming-soon" onclick="showComingSoon('GridCraft', 'Tabellenkalkulation')">
                 <span class="app-icon">📈</span>
                 <div class="app-name">GridCraft</div>
                 <span class="status-badge status-coming">⏳ Coming Soon</span>
@@ -216,8 +262,7 @@
                 </div>
             </div>
 
-            <!-- TextureCraft -->
-            <div class="app-card coming-soon">
+            <div class="app-card coming-soon" onclick="showComingSoon('TextureCraft', '3D Texture Painting')">
                 <span class="app-icon">🎨</span>
                 <div class="app-name">TextureCraft</div>
                 <span class="status-badge status-coming">⏳ Coming Soon</span>
@@ -227,8 +272,7 @@
                 </div>
             </div>
 
-            <!-- MaterialCraft -->
-            <div class="app-card coming-soon">
+            <div class="app-card coming-soon" onclick="showComingSoon('MaterialCraft', 'Procedural Materials')">
                 <span class="app-icon">⚗️</span>
                 <div class="app-name">MaterialCraft</div>
                 <span class="status-badge status-coming">⏳ Coming Soon</span>
@@ -238,8 +282,7 @@
                 </div>
             </div>
 
-            <!-- Craft Anything -->
-            <div class="app-card coming-soon">
+            <div class="app-card coming-soon" onclick="showComingSoon('Craft Anything', 'Software Exploration')">
                 <span class="app-icon">🔮</span>
                 <div class="app-name">Craft Anything</div>
                 <span class="status-badge status-coming">⏳ Coming Soon</span>
@@ -263,10 +306,45 @@
                 Open Source Creative Tools gebaut in Rust
             </p>
             <p style="margin-top: 20px; font-size: 0.85em; opacity: 0.7;">
-                Version 4.0 | Alle 17 Apps | Auto-Updates via GitHub Actions | 
-                <a href="https://github.com/storytold/craft-launcher" target="_blank">GitHub</a>
+                Version 4.1 | Alle 17 Apps | Auto-Updates via GitHub Actions | 
+                <a href="https://github.com/mariomuja/artcraft-launcher" target="_blank">GitHub</a>
             </p>
         </footer>
     </div>
+
+    <div class="modal" id="comingSoonModal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-icon">⏳</div>
+            <div class="modal-title" id="modalTitle">App Name</div>
+            <div class="modal-text" id="modalText">
+                Diese App ist noch in Entwicklung und hat noch keine Web-Version veröffentlicht.<br><br>
+                Sobald eine Web-Version verfügbar ist, wird sie automatisch hier hinzugefügt!
+            </div>
+            <button class="modal-button" onclick="closeModal()">Zurück zum Launcher</button>
+        </div>
+    </div>
+
+    <script>
+        function showComingSoon(appName, appType) {
+            const modal = document.getElementById('comingSoonModal');
+            const title = document.getElementById('modalTitle');
+            const text = document.getElementById('modalText');
+            
+            title.textContent = appName + ' - ' + appType;
+            text.innerHTML = `Diese App ist noch in Entwicklung und hat noch keine Web-Version veröffentlicht.<br><br>Sobald <strong>${appName}</strong> eine Web-Version verfügbar macht, wird sie automatisch hier hinzugefügt!`;
+            
+            modal.classList.add('show');
+        }
+        
+        function closeModal() {
+            document.getElementById('comingSoonModal').classList.remove('show');
+        }
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
 </body>
 </html>
