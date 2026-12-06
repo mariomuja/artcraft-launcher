@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>ArtCraft Launcher</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        header { text-align: center; padding: 40px 20px; }
+        h1 { font-size: 3em; font-weight: 700; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .subtitle { font-size: 1.2em; opacity: 0.9; margin-bottom: 10px; }
+        .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; font-size: 0.9em; margin: 5px; }
+        .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; padding: 20px 0; }
+        .app-card { background: rgba(255, 255, 255, 0.95); border-radius: 20px; padding: 25px; text-decoration: none; color: #333; transition: all 0.3s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.2); position: relative; overflow: hidden; display: block; }
+        .app-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+        .app-card.available { cursor: pointer; }
+        .app-card.coming-soon { opacity: 0.7; cursor: default; }
+        .app-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; }
+        .app-card.available::before { background: linear-gradient(90deg, #48bb78, #38a169); }
+        .app-card.coming-soon::before { background: linear-gradient(90deg, #ed8936, #dd6b20); }
+        .app-icon { font-size: 2.5em; margin-bottom: 12px; display: block; }
+        .app-name { font-size: 1.4em; font-weight: 700; margin-bottom: 8px; color: #2d3748; }
+        .app-description { font-size: 0.9em; color: #666; line-height: 1.4; margin-bottom: 12px; min-height: 60px; }
+        .app-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+        .app-button { display: inline-block; padding: 10px 18px; border-radius: 8px; font-size: 0.85em; font-weight: 600; text-decoration: none; transition: all 0.2s; }
+        .btn-launch { background: #48bb78; color: white; }
+        .btn-launch:hover { background: #38a169; transform: scale(1.05); }
+        .btn-info { background: #4299e1; color: white; }
+        .btn-info:hover { background: #3182ce; }
+        .btn-disabled { background: #cbd5e0; color: #718096; cursor: not-allowed; }
+        .status-badge { display: inline-block; padding: 4px 10px; border-radius: 10px; font-size: 0.8em; font-weight: 600; margin-bottom: 12px; }
+        .status-available { background: #48bb78; color: white; }
+        .status-coming { background: #ed8936; color: white; }
+        .footer { text-align: center; padding: 40px 20px; margin-top: 40px; opacity: 0.8; }
+        .footer a { color: white; text-decoration: underline; }
+        .stats { text-align: center; margin-top: 20px; font-size: 0.9em; }
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .apps-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 ArtCraft Launcher</h1>
+            <div class="subtitle">17 Open Source Creative Tools</div>
+            <div>
+                <span class="badge">✨ Gehostet auf Vercel</span>
+                <span class="badge">🔄 Auto-Updates</span>
+                <span class="badge">📱 iPad-optimiert</span>
+            </div>
+        </header>
+        
+        <div class="apps-grid">
+            <!-- PhotoCraft -->
+            <a href="/photocraft/" class="app-card available">
+                <span class="app-icon">🖼️</span>
+                <div class="app-name">PhotoCraft</div>
+                <span class="status-badge status-available">✓ Verfügbar</span>
+                <div class="app-description">Bildbearbeitung: Ebenen, Masken und echte PSD-Dateien. Wie Photoshop, aber Open Source.</div>
+                <div class="app-buttons">
+                    <span class="app-button btn-launch">🚀 App starten</span>
+                </div>
+            </a>
+
+            <!-- PdfCraft -->
+            <a href="/pdfcraft/" class="app-card available">
+                <span class="app-icon">📄</span>
+                <div class="app-name">PdfCraft</div>
+                <span class="status-badge status-available">✓ Verfügbar</span>
+                <div class="app-description">PDFs lesen, organisieren, kombinieren, teilen und schützen. Open Source PDF-Werkzeuge.</div>
+                <div class="app-buttons">
+                    <span class="app-button btn-launch">🚀 App starten</span>
+                </div>
+            </a>
+
+            <!-- VectorCraft -->
+            <div class="app-card coming-soon">
+                <span class="app-icon">✏️</span>
+                <div class="app-name">VectorCraft</div>
+                <span class="status-badge status-coming">⏳ Coming Soon</span>
+                <div class="app-description">Schnelle Vektor-Illustration, neu gebaut in Rust. Alternative zu Illustrator.</div>
+                <div class="app-buttons">
+                    <span class="app-button btn-disabled">Noch nicht verfügbar</span>
+                </div>
+            </div>
+
+            <!-- FilmCraft -->
+            <div class="app-card coming-soon">
+                <span class="app-icon">🎬</span>
+                <div class="app-name">FilmCraft</div>
+                <span class="status-badge status-coming">⏳ Coming Soon</span>
+                <div class="app-description">Professionelles Video-Editing, komplett neu entwickelt in Rust.</div>
+                <div class="app-buttons">
+                    <span class="app-button btn-disabled">Noch nicht verfügbar</span>
+                </div>
+            </div>
+
+            <!-- LightCraft -->
+            <div class="app-card coming-soon">
+                <span class="app-icon">📸</span>
+                <div class="app-name">LightCraft</div>
+                <span class="status-badge status-coming">⏳ Coming Soon</span>
+                <div class="app-description">Foto-Bibliothek und RAW-Entwicklung auf deinem Gerät.</div>
+                <div class="app-buttons">
+                    <span class="app-button btn-disabled">Noch nicht verfügbar</span>
+                </div>
+            </div>
+
+            <!-- EffectCraft -->
+            <div class="app-card coming-soon">
+                <span class="app-icon">✨</span>
+                <div class="app-name">EffectCraft</div>
+                <span class="status-badge status-coming">⏳ Coming Soon</span>
+                <div class="app-description">Motion Graphics und Visual Effects in purem Rust.</div>
+                <div class="app-buttons">
+                    <span class="app-button btn-disabled">Noch nicht verfügbar</span>
+                </div>
+            </div>
+
+            <!-- AniCraft -->
+            <div class="app-card coming-soon">
+                <span class="app-icon">🎞️</span>
+                <div class="app-name">AniCraft</div>
+                <span class="status-badge status-coming">⏳ Coming Soon</span>
+                <div class="app-description">2D-Vektor-Animation, gebaut in purem Rust.</div>
+                <div class="app-buttons">
+                    <span class="app-button btn-disabled">Noch nicht verfügbar</span>
+                </div>
+            </div>
+
+            <!-- DesignCraft -->
+            <div class="app-card coming-soon">
+                <span class="app-icon">📐</span>
+                <div class="app-name">DesignCraft</div>
+                <span class="status-badge status-coming">⏳ Coming Soon</span>
+                <div class="app-description">Page Layout und Publishing, neu gebaut in Rust.</div>
+                <div class="app-buttons">
+                    <span class="app-button btn-disabled">Noch nicht verfügbar</span>
+                </div>
+            </div>
+
+            <!-- FigCraft -->
+            <div class="app-card coming-soon">
+                <span class="app-icon">🎨</span>
+                <div class="app-name">FigCraft</div>
+                <span class="status-badge status-coming">⏳ Coming Soon</span>
+                <div class="app-description">Interface Design und Prototyping, neu gebaut in Rust.</div>
+                <div class="app-buttons">
+                    <span class="app-button btn-disabled">Noch nicht verfügbar</span>
+                </div>
+            </div>
+
+            <!-- WordCraft -->
+            <div class="app-card coming-soon">
+                <span class="app-icon">📝</span>
+                <div class="app-name">WordCraft</div>
+                <span class="status-badge status-coming">⏳ Coming Soon</span>
+                <div class="app-description">Schnelle Textverarbeitung in purem Rust.</div>
+                <div class="app-buttons">
+                    <span class="app-button btn-disabled">Noch nicht verfügbar</span>
+                </div>
+            </div>
+
+            <!-- SoundCraft -->
+            <div class="app-card coming-soon">
+                <span class="app-icon">🎵</span>
+                <div class="app-name">SoundCraft</div>
+                <span class="status-badge status-coming">⏳ Coming Soon</span>
+                <div class="app-description">Professional audio recording, editing und mixing in Rust.</div>
+                <div class="app-buttons">
+                    <span class="app-button btn-disabled">Noch nicht verfügbar</span>
+                </div>
+            </div>
+
+            <!-- DeckCraft -->
+            <div class="app-card coming-soon">
+                <span class="app-icon">📊</span>
+                <div class="app-name">DeckCraft</div>
+                <span class="status-badge status-coming">⏳ Coming Soon</span>
+                <div class="app-description">Build und deliver dynamic slide presentations in Rust.</div>
+                <div class="app-buttons">
+                    <span class="app-button btn-disabled">Noch nicht verfügbar</span>
+                </div>
+            </div>
+
+            <!-- CADCraft -->
+            <div class="app-card coming-soon">
+                <span class="app-icon">🔧</span>
+                <div class="app-name">CADCraft</div>
+                <span class="status-badge status-coming">⏳ Coming Soon</span>
+                <div class="app-description">Fast, open-source computer-aided design and drafting in Rust.</div>
+                <div class="app-buttons">
+                    <span class="app-button btn-disabled">Noch nicht verfügbar</span>
+                </div>
+            </div>
+
+            <!-- GridCraft -->
+            <div class="app-card coming-soon">
+                <span class="app-icon">📈</span>
+                <div class="app-name">GridCraft</div>
+                <span class="status-badge status-coming">⏳ Coming Soon</span>
+                <div class="app-description">Fast, open-source spreadsheets und data analysis in Rust.</div>
+                <div class="app-buttons">
+                    <span class="app-button btn-disabled">Noch nicht verfügbar</span>
+                </div>
+            </div>
+
+            <!-- TextureCraft -->
+            <div class="app-card coming-soon">
+                <span class="app-icon">🎨</span>
+                <div class="app-name">TextureCraft</div>
+                <span class="status-badge status-coming">⏳ Coming Soon</span>
+                <div class="app-description">Open-source 3D texture painting in Rust.</div>
+                <div class="app-buttons">
+                    <span class="app-button btn-disabled">Noch nicht verfügbar</span>
+                </div>
+            </div>
+
+            <!-- MaterialCraft -->
+            <div class="app-card coming-soon">
+                <span class="app-icon">⚗️</span>
+                <div class="app-name">MaterialCraft</div>
+                <span class="status-badge status-coming">⏳ Coming Soon</span>
+                <div class="app-description">Open-source, node-based procedural materials in Rust.</div>
+                <div class="app-buttons">
+                    <span class="app-button btn-disabled">Noch nicht verfügbar</span>
+                </div>
+            </div>
+
+            <!-- Craft Anything -->
+            <div class="app-card coming-soon">
+                <span class="app-icon">🔮</span>
+                <div class="app-name">Craft Anything</div>
+                <span class="status-badge status-coming">⏳ Coming Soon</span>
+                <div class="app-description">Explore how software works and build your own version.</div>
+                <div class="app-buttons">
+                    <span class="app-button btn-disabled">Noch nicht verfügbar</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats">
+            <strong>2 von 17 Apps</strong> verfügbar | 
+            <strong>15 Apps</strong> in Entwicklung | 
+            <strong>Täglich</strong> automatische Updates
+        </div>
+        
+        <footer class="footer">
+            <p>🚀 Alle Apps laufen direkt in deinem Browser - keine Installation nötig!</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">
+                Basierend auf <a href="https://getartcraft.com" target="_blank">ArtCraft</a> - 
+                Open Source Creative Tools gebaut in Rust
+            </p>
+            <p style="margin-top: 20px; font-size: 0.85em; opacity: 0.7;">
+                Version 4.0 | Alle 17 Apps | Auto-Updates via GitHub Actions | 
+                <a href="https://github.com/storytold/craft-launcher" target="_blank">GitHub</a>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
